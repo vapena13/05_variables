@@ -1,0 +1,146 @@
+---
+title: "Tarea – Variables y tipos de datos"
+author: "Viviana Andrea Peña González"
+format:
+  html:
+    toc: true
+    code-fold: true
+    embed-resources: true
+    theme: cosmo
+    fontsize: 12pt
+  pdf:
+    toc: true
+    number-sections: true
+    colorlinks: true
+    papersize: letter
+engine: knitr
+execute:
+  echo: true
+  warning: false
+  message: false
+---
+
+# Introducción
+
+En este taller se trabajó con variables, tipos de datos, estructuras de colección y limpieza de texto en R. Los ejercicios se enfocan en dos situaciones comunes dentro del contexto geoespacial: la organización de metadatos de una estación de monitoreo ambiental y la estandarización de nombres toponímicos antes de realizar cruces o uniones de tablas. 
+
+Además del desarrollo del código, se incluyen breves reflexiones sobre el uso de la indexación en R, la importancia de la limpieza de texto en bases de datos geográficas y algunas diferencias sintácticas entre Python y Julia.
+
+---
+
+# Ejercicio 1. Asignación de variables y operaciones básicas
+
+```{r}
+# 1. Definir variables en snake_case
+nombre_estacion <- "Páramo de Santurbán"
+latitud <- 7.2514
+longitud <- -72.9069
+elevacion_metros <- 3350
+esta_activa <- TRUE
+
+# 2. Crear colección con latitud y longitud
+coordenadas <- c(latitud, longitud)
+
+# 3. Crear lista con metadatos
+metadatos_estacion <- list(
+  nombre = nombre_estacion,
+  latitud = latitud,
+  longitud = longitud,
+  elevacion_metros = elevacion_metros,
+  activa = esta_activa,
+  coordenadas = coordenadas
+)
+
+# 4. Extraer la longitud desde la colección de coordenadas
+longitud_extraida <- metadatos_estacion$coordenadas[2]
+
+# 5. Actualizar la elevación
+elevacion_metros <- elevacion_metros + 12.5
+
+# 6. Imprimir mensaje dinámico
+mensaje_estacion <- paste(
+  "La estación", nombre_estacion,
+  "se encuentra operativa en la longitud",
+  longitud_extraida,
+  "a una altura actualizada de",
+  elevacion_metros,
+  "msnm."
+)
+
+print(mensaje_estacion)
+```
+
+::: {.callout-note}
+
+## Sobre el ejercicio 1
+## ¿Qué índice numérico utilizaste para extraer la longitud de la colección y por qué ese número específicamente?
+
+Para extraer la longitud utilicé el índice **2**, ya que en R la indexación comienza en **1**. Esto significa que el primer elemento del vector corresponde a la latitud y el segundo a la longitud.
+
+## ¿Qué error arrojaría el lenguaje si usas el índice del lenguaje opuesto (ej. usar 0 en R o 1 en Python buscando el primer elemento)?
+
+Si se intenta utilizar el índice **0**, como ocurre en Python para acceder al primer elemento de una lista, R no devolvería el valor esperado porque ese índice no existe dentro de su sistema de indexación. En la práctica, el resultado sería un vector vacío o un comportamiento inesperado.
+
+:::
+
+
+# Ejercicio 2. Trabajando con strings
+
+
+```{r}
+## Código
+library(tools)
+
+# 1. Texto crudo
+
+registro_crudo <- " sAnTuaRio de fAuna Y flora iGuaQue "
+
+# 2. Eliminar espacios
+
+registro_limpio <- trimws(registro_crudo)
+cat("sin espacios: ", registro_limpio,"\n")
+
+# 3. Formato título
+
+registro_minusculas <- tolower(registro_limpio)
+registro_titulo <- toTitleCase(registro_minusculas)
+cat("Titulo: ", registro_titulo,"\n")
+
+# 4. Reemplazar " Y " por " y "
+
+registro_final <- registro_titulo
+registro_final <- gsub(" De ", " de ", registro_final)
+registro_final <- gsub(" Y ", " y ", registro_final)
+
+# 5. Reporte con caracteres de escape
+
+cat(
+"\n===== Reporte de Limpieza Toponímica =====\n",
+"\tRegistro Original:", registro_crudo, "\n",
+"\tRegistro Limpio:", registro_final, "\n",
+"\tEstado: Listo para cruce espacial.\n"
+)
+
+```
+::: {.callout-note}
+
+## Sobre el ejercicio 2
+
+## ¿Por qué es un paso crítico y obligatorio aplicar métodos de limpieza como .strip() o trimws() antes de realizar uniones de tablas (Joins) basadas en nombres de municipios o regiones?
+
+Las operaciones de integración de datos, como los joins de tablas, dependen de coincidencias exactas entre los nombres de municipio, nombres propios de regiones o áreas de interes. Si algún registro tiene espacios accidentales o un uso diferente de mayúsculas y minúsculas, el sistema puede interpretarlos como nombres distintos y fallar en la unión.
+
+## Explica brevemente la diferencia fundamental entre el uso de triples comillas """ en Python versus su uso en Julia.
+
+La diferencia fundamental entre las triples comillas en Python y en Julia está en su uso principal. En Python, las triples comillas """ se utilizan sobre todo para docstrings, es decir, bloques de documentación asociados a funciones, clases o módulos. Aunque siguen siendo cadenas de texto, cuando no se asignan a una variable se usan como comentarios multilínea de facto.
+
+En Julia, en cambio, las triples comillas se usan para crear cadenas multilínea, por ejemplo para definir bloques de texto o contenido estructurado en memoria. Para comentarios multilínea reales, Julia utiliza la sintaxis #= =#. 
+:::
+
+::: {.callout-important}
+
+# Conclusión
+
+Los ejercicios permitieron comprender el uso de variables, colecciones y manejo de texto en R dentro de un contexto geoespacial. También se evidenció la importancia de la limpieza de datos antes de realizar procesos de integración, como uniones de tablas basadas en nombres de lugares.
+
+:::

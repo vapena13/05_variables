@@ -1,0 +1,403 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  letterpaper,
+  DIV=11,
+  numbers=noendperiod]{scrartcl}
+
+\usepackage{amsmath,amssymb}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math}
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else  
+    % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\setcounter{secnumdepth}{5}
+% Make \paragraph and \subparagraph free-standing
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{241,243,245}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.40,0.45,0.13}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\ExtensionTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.28,0.35,0.67}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.46,0.62}{#1}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\NormalTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.07,0.07,0.07}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+
+\KOMAoption{captions}{tableheading}
+\makeatletter
+\@ifpackageloaded{tcolorbox}{}{\usepackage[skins,breakable]{tcolorbox}}
+\@ifpackageloaded{fontawesome5}{}{\usepackage{fontawesome5}}
+\definecolor{quarto-callout-color}{HTML}{909090}
+\definecolor{quarto-callout-note-color}{HTML}{0758E5}
+\definecolor{quarto-callout-important-color}{HTML}{CC1914}
+\definecolor{quarto-callout-warning-color}{HTML}{EB9113}
+\definecolor{quarto-callout-tip-color}{HTML}{00A047}
+\definecolor{quarto-callout-caution-color}{HTML}{FC5300}
+\definecolor{quarto-callout-color-frame}{HTML}{acacac}
+\definecolor{quarto-callout-note-color-frame}{HTML}{4582ec}
+\definecolor{quarto-callout-important-color-frame}{HTML}{d9534f}
+\definecolor{quarto-callout-warning-color-frame}{HTML}{f0ad4e}
+\definecolor{quarto-callout-tip-color-frame}{HTML}{02b875}
+\definecolor{quarto-callout-caution-color-frame}{HTML}{fd7e14}
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\usepackage{bookmark}
+
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same} % disable monospaced font for URLs
+\hypersetup{
+  pdftitle={Tarea -- Variables y tipos de datos},
+  pdfauthor={Viviana Andrea Peña González},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Tarea -- Variables y tipos de datos}
+\author{Viviana Andrea Peña González}
+\date{}
+
+\begin{document}
+\maketitle
+
+\renewcommand*\contentsname{Table of contents}
+{
+\hypersetup{linkcolor=}
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+\section{Introducción}\label{introducciuxf3n}
+
+En este taller se trabajó con variables, tipos de datos, estructuras de
+colección y limpieza de texto en R. Los ejercicios se enfocan en dos
+situaciones comunes dentro del contexto geoespacial: la organización de
+metadatos de una estación de monitoreo ambiental y la estandarización de
+nombres toponímicos antes de realizar cruces o uniones de tablas.
+
+Además del desarrollo del código, se incluyen breves reflexiones sobre
+el uso de la indexación en R, la importancia de la limpieza de texto en
+bases de datos geográficas y algunas diferencias sintácticas entre
+Python y Julia.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{Ejercicio 1. Asignación de variables y operaciones
+básicas}\label{ejercicio-1.-asignaciuxf3n-de-variables-y-operaciones-buxe1sicas}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 1. Definir variables en snake\_case}
+\NormalTok{nombre\_estacion }\OtherTok{\textless{}{-}} \StringTok{"Páramo de Santurbán"}
+\NormalTok{latitud }\OtherTok{\textless{}{-}} \FloatTok{7.2514}
+\NormalTok{longitud }\OtherTok{\textless{}{-}} \SpecialCharTok{{-}}\FloatTok{72.9069}
+\NormalTok{elevacion\_metros }\OtherTok{\textless{}{-}} \DecValTok{3350}
+\NormalTok{esta\_activa }\OtherTok{\textless{}{-}} \ConstantTok{TRUE}
+
+\CommentTok{\# 2. Crear colección con latitud y longitud}
+\NormalTok{coordenadas }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(latitud, longitud)}
+
+\CommentTok{\# 3. Crear lista con metadatos}
+\NormalTok{metadatos\_estacion }\OtherTok{\textless{}{-}} \FunctionTok{list}\NormalTok{(}
+  \AttributeTok{nombre =}\NormalTok{ nombre\_estacion,}
+  \AttributeTok{latitud =}\NormalTok{ latitud,}
+  \AttributeTok{longitud =}\NormalTok{ longitud,}
+  \AttributeTok{elevacion\_metros =}\NormalTok{ elevacion\_metros,}
+  \AttributeTok{activa =}\NormalTok{ esta\_activa,}
+  \AttributeTok{coordenadas =}\NormalTok{ coordenadas}
+\NormalTok{)}
+
+\CommentTok{\# 4. Extraer la longitud desde la colección de coordenadas}
+\NormalTok{longitud\_extraida }\OtherTok{\textless{}{-}}\NormalTok{ metadatos\_estacion}\SpecialCharTok{$}\NormalTok{coordenadas[}\DecValTok{2}\NormalTok{]}
+
+\CommentTok{\# 5. Actualizar la elevación}
+\NormalTok{elevacion\_metros }\OtherTok{\textless{}{-}}\NormalTok{ elevacion\_metros }\SpecialCharTok{+} \FloatTok{12.5}
+
+\CommentTok{\# 6. Imprimir mensaje dinámico}
+\NormalTok{mensaje\_estacion }\OtherTok{\textless{}{-}} \FunctionTok{paste}\NormalTok{(}
+  \StringTok{"La estación"}\NormalTok{, nombre\_estacion,}
+  \StringTok{"se encuentra operativa en la longitud"}\NormalTok{,}
+\NormalTok{  longitud\_extraida,}
+  \StringTok{"a una altura actualizada de"}\NormalTok{,}
+\NormalTok{  elevacion\_metros,}
+  \StringTok{"msnm."}
+\NormalTok{)}
+
+\FunctionTok{print}\NormalTok{(mensaje\_estacion)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] "La estación Páramo de Santurbán se encuentra operativa en la longitud -72.9069 a una altura actualizada de 3362.5 msnm."
+\end{verbatim}
+
+\begin{tcolorbox}[enhanced jigsaw, rightrule=.15mm, titlerule=0mm, opacityback=0, bottomtitle=1mm, opacitybacktitle=0.6, left=2mm, colframe=quarto-callout-note-color-frame, colback=white, leftrule=.75mm, colbacktitle=quarto-callout-note-color!10!white, toprule=.15mm, coltitle=black, bottomrule=.15mm, toptitle=1mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Sobre el ejercicio 1}, breakable, arc=.35mm]
+
+\subsection{¿Qué índice numérico utilizaste para extraer la longitud de
+la colección y por qué ese número
+específicamente?}\label{quuxe9-uxedndice-numuxe9rico-utilizaste-para-extraer-la-longitud-de-la-colecciuxf3n-y-por-quuxe9-ese-nuxfamero-especuxedficamente}
+
+Para extraer la longitud utilicé el índice \textbf{2}, ya que en R la
+indexación comienza en \textbf{1}. Esto significa que el primer elemento
+del vector corresponde a la latitud y el segundo a la longitud.
+
+\subsection{¿Qué error arrojaría el lenguaje si usas el índice del
+lenguaje opuesto (ej. usar 0 en R o 1 en Python buscando el primer
+elemento)?}\label{quuxe9-error-arrojaruxeda-el-lenguaje-si-usas-el-uxedndice-del-lenguaje-opuesto-ej.-usar-0-en-r-o-1-en-python-buscando-el-primer-elemento}
+
+Si se intenta utilizar el índice \textbf{0}, como ocurre en Python para
+acceder al primer elemento de una lista, R no devolvería el valor
+esperado porque ese índice no existe dentro de su sistema de indexación.
+En la práctica, el resultado sería un vector vacío o un comportamiento
+inesperado.
+
+\end{tcolorbox}
+
+\section{Ejercicio 2. Trabajando con
+strings}\label{ejercicio-2.-trabajando-con-strings}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DocumentationTok{\#\# Código}
+\FunctionTok{library}\NormalTok{(tools)}
+
+\CommentTok{\# 1. Texto crudo}
+
+\NormalTok{registro\_crudo }\OtherTok{\textless{}{-}} \StringTok{" sAnTuaRio de fAuna Y flora iGuaQue "}
+
+\CommentTok{\# 2. Eliminar espacios}
+
+\NormalTok{registro\_limpio }\OtherTok{\textless{}{-}} \FunctionTok{trimws}\NormalTok{(registro\_crudo)}
+\FunctionTok{cat}\NormalTok{(}\StringTok{"sin espacios: "}\NormalTok{, registro\_limpio,}\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+sin espacios:  sAnTuaRio de fAuna Y flora iGuaQue 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 3. Formato título}
+
+\NormalTok{registro\_minusculas }\OtherTok{\textless{}{-}} \FunctionTok{tolower}\NormalTok{(registro\_limpio)}
+\NormalTok{registro\_titulo }\OtherTok{\textless{}{-}} \FunctionTok{toTitleCase}\NormalTok{(registro\_minusculas)}
+\FunctionTok{cat}\NormalTok{(}\StringTok{"Titulo: "}\NormalTok{, registro\_titulo,}\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+Titulo:  Santuario De Fauna y Flora Iguaque 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# 4. Reemplazar " Y " por " y "}
+
+\NormalTok{registro\_final }\OtherTok{\textless{}{-}}\NormalTok{ registro\_titulo}
+\NormalTok{registro\_final }\OtherTok{\textless{}{-}} \FunctionTok{gsub}\NormalTok{(}\StringTok{" De "}\NormalTok{, }\StringTok{" de "}\NormalTok{, registro\_final)}
+\NormalTok{registro\_final }\OtherTok{\textless{}{-}} \FunctionTok{gsub}\NormalTok{(}\StringTok{" Y "}\NormalTok{, }\StringTok{" y "}\NormalTok{, registro\_final)}
+
+\CommentTok{\# 5. Reporte con caracteres de escape}
+
+\FunctionTok{cat}\NormalTok{(}
+\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{===== Reporte de Limpieza Toponímica =====}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{,}
+\StringTok{"}\SpecialCharTok{\textbackslash{}t}\StringTok{Registro Original:"}\NormalTok{, registro\_crudo, }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{,}
+\StringTok{"}\SpecialCharTok{\textbackslash{}t}\StringTok{Registro Limpio:"}\NormalTok{, registro\_final, }\StringTok{"}\SpecialCharTok{\textbackslash{}n}\StringTok{"}\NormalTok{,}
+\StringTok{"}\SpecialCharTok{\textbackslash{}t}\StringTok{Estado: Listo para cruce espacial.}\SpecialCharTok{\textbackslash{}n}\StringTok{"}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+
+===== Reporte de Limpieza Toponímica =====
+    Registro Original:  sAnTuaRio de fAuna Y flora iGuaQue  
+    Registro Limpio: Santuario de Fauna y Flora Iguaque 
+    Estado: Listo para cruce espacial.
+\end{verbatim}
+
+\begin{tcolorbox}[enhanced jigsaw, rightrule=.15mm, titlerule=0mm, opacityback=0, bottomtitle=1mm, opacitybacktitle=0.6, left=2mm, colframe=quarto-callout-note-color-frame, colback=white, leftrule=.75mm, colbacktitle=quarto-callout-note-color!10!white, toprule=.15mm, coltitle=black, bottomrule=.15mm, toptitle=1mm, title=\textcolor{quarto-callout-note-color}{\faInfo}\hspace{0.5em}{Sobre el ejercicio 2}, breakable, arc=.35mm]
+
+\subsection{¿Por qué es un paso crítico y obligatorio aplicar métodos de
+limpieza como .strip() o trimws() antes de realizar uniones de tablas
+(Joins) basadas en nombres de municipios o
+regiones?}\label{por-quuxe9-es-un-paso-cruxedtico-y-obligatorio-aplicar-muxe9todos-de-limpieza-como-.strip-o-trimws-antes-de-realizar-uniones-de-tablas-joins-basadas-en-nombres-de-municipios-o-regiones}
+
+Las operaciones de integración de datos, como los joins de tablas,
+dependen de coincidencias exactas entre los nombres de municipio,
+nombres propios de regiones o áreas de interes. Si algún registro tiene
+espacios accidentales o un uso diferente de mayúsculas y minúsculas, el
+sistema puede interpretarlos como nombres distintos y fallar en la
+unión.
+
+\subsection{Explica brevemente la diferencia fundamental entre el uso de
+triples comillas ``\,``\,'' en Python versus su uso en
+Julia.}\label{explica-brevemente-la-diferencia-fundamental-entre-el-uso-de-triples-comillas-en-python-versus-su-uso-en-julia.}
+
+La diferencia fundamental entre las triples comillas en Python y en
+Julia está en su uso principal. En Python, las triples comillas
+``\,``\,'' se utilizan sobre todo para docstrings, es decir, bloques de
+documentación asociados a funciones, clases o módulos. Aunque siguen
+siendo cadenas de texto, cuando no se asignan a una variable se usan
+como comentarios multilínea de facto.
+
+En Julia, en cambio, las triples comillas se usan para crear cadenas
+multilínea, por ejemplo para definir bloques de texto o contenido
+estructurado en memoria. Para comentarios multilínea reales, Julia
+utiliza la sintaxis \#= =\#.
+
+\end{tcolorbox}
+
+\begin{tcolorbox}[enhanced jigsaw, rightrule=.15mm, titlerule=0mm, opacityback=0, bottomtitle=1mm, opacitybacktitle=0.6, left=2mm, colframe=quarto-callout-important-color-frame, colback=white, leftrule=.75mm, colbacktitle=quarto-callout-important-color!10!white, toprule=.15mm, coltitle=black, bottomrule=.15mm, toptitle=1mm, title=\textcolor{quarto-callout-important-color}{\faExclamation}\hspace{0.5em}{Conclusión}, breakable, arc=.35mm]
+
+Los ejercicios permitieron comprender el uso de variables, colecciones y
+manejo de texto en R dentro de un contexto geoespacial. También se
+evidenció la importancia de la limpieza de datos antes de realizar
+procesos de integración, como uniones de tablas basadas en nombres de
+lugares.
+
+\end{tcolorbox}
+
+
+
+\end{document}
